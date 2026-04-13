@@ -1,0 +1,11 @@
+id,nom,prenom,departement,poste,salaire,age,annees_anciennete,score_performance,statut
+1,Benjelloun,Karim,Finance,Directeur,17000,45,15,92,Actif
+2,Amrani,Fatima,Informatique,Développeur Senior,12000,34,8,88,Actif
+3,Tazi,Mehdi,RH,Chargé RH,9500,28,3,75,Actif
+4,Cherkaoui,Leila,Marketing,Chef de Projet,14500,38,11,91,Actif
+5,Benali,Youssef,Finance,Analyste,11000,31,5,82,Actif
+6,Ouali,Sara,RH,Assistante,8500,25,2,70,Actif
+7,Idrissi,Omar,Informatique,Architecte,13000,40,12,95,Actif
+8,Hamdani,Nadia,Marketing,Designer,15000,36,9,89,Actif
+9,Berrada,Hassan,Finance,Contrôleur,10500,32,6,78,Congé
+10,Zouiten,Maryam,Informatique,DevOps,11500,29,4,85,Actif

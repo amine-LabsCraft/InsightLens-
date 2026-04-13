@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InsightLens Enterprise v2.0 — Ollama Edition</title>
+  <meta name="description" content="Analyse de données locale et confidentielle avec IA Ollama">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- InsightLens CSS -->
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/chat.css">
+  <link rel="stylesheet" href="assets/css/charts.css">
+
+  <!-- CDN Libraries (loaded before app scripts) -->
+  <!-- PapaParse — CSV parsing -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <!-- SheetJS — Excel parsing -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <!-- jsPDF — PDF export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- html2canvas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <!-- Lodash -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js"></script>
+  <!-- PptxGenJS — Export PowerPoint (Amélioration #9) -->
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ─── HEADER ─── -->
+  <header id="header">
+    <div class="header-logo">
+      <div class="header-logo-icon">
+        <i class="fas fa-chart-line"></i>
+      </div>
+      <div class="header-logo-text">
+        <span class="header-logo-name">InsightLens</span>
+        <span class="header-logo-edition">Enterprise v2.0 — Ollama Edition</span>
+      </div>
+    </div>
+
+    <div class="header-divider"></div>
+
+    <!-- Ollama status -->
+    <div id="ollama-status" class="header-status">
+      <span id="ollama-status-dot" class="status-dot connecting"></span>
+      <span id="ollama-status-text">Connexion Ollama...</span>
+    </div>
+
+    <div class="header-actions">
+      <!-- Model selector -->
+      <div class="model-select-wrapper">
+        <i class="fas fa-robot" style="color:var(--accent-primary);font-size:11px;"></i>
+        <select id="model-selector" title="Sélectionner le modèle Ollama">
+          <option value="llama3.2:3b">llama3.2:3b</option>
+        </select>
+      </div>
+
+      <span id="model-badge">llama3.2:3b</span>
+
+      <button class="btn btn-ghost btn-icon" id="export-session-btn" title="Exporter la session .insight">
+        <i class="fas fa-save"></i>
+      </button>
+
+      <button class="btn btn-ghost btn-icon" id="export-pdf-btn" title="Exporter le rapport PDF">
+        <i class="fas fa-file-pdf"></i>
+      </button>
+
+      <!-- Amélioration #9 : Export PPTX -->
+      <button class="btn btn-ghost btn-icon" id="export-pptx-btn" title="Exporter la présentation PowerPoint">
+        <i class="fas fa-file-powerpoint"></i>
+      </button>
+
+      <!-- Amélioration #10 : Command Palette (Ctrl+K) -->
+      <button class="btn btn-ghost btn-sm" id="command-palette-btn"
+        title="Palette de commandes (Ctrl+K)"
+        onclick="window.insightLens && window.insightLens.ui.toggleCommandPalette()"
+        style="font-size:10px;padding:4px 8px;gap:4px;">
+        <i class="fas fa-terminal"></i>
+        <span style="display:none;" class="btn-label-md">Ctrl+K</span>
+      </button>
+
+      <button class="btn btn-ghost btn-icon" id="clear-btn" title="Effacer la conversation">
+        <i class="fas fa-trash-alt"></i>
+      </button>
+
+      <button class="btn btn-ghost btn-icon" id="settings-btn" title="Paramètres Ollama">
+        <i class="fas fa-sliders-h"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ─── MAIN PANEL ─── -->
+  <div id="main-panel">
+
+    <!-- ─── LEFT: FILE PANEL ─── -->
+    <aside id="file-panel">
+      <div class="file-panel-header">
+        <div class="file-panel-title">
+          <span class="file-panel-title-text">Sources de données</span>
+          <span class="file-count-badge"><span id="file-count">0</span></span>
+        </div>
+      </div>
+
+      <!-- Drop Zone -->
+      <div id="file-drop-zone">
+        <input type="file" id="file-input" multiple accept=".csv,.xlsx,.xls,.json,.txt" style="display:none">
+        <div class="drop-zone-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+        <div class="drop-zone-text">Glisser-déposer ou cliquer</div>
+        <div class="drop-zone-hint">CSV · XLSX · JSON · TXT · max 50 MB</div>
+      </div>
+
+      <!-- File List -->
+      <div id="file-list-wrapper">
+        <div id="file-list"></div>
+        <div id="no-file-message">
+          <i class="fas fa-folder-open" style="font-size:24px;color:var(--text-disabled);margin-bottom:8px;display:block;"></i>
+          <span style="font-size:0.78rem;color:var(--text-muted);">Aucun fichier chargé</span>
+        </div>
+      </div>
+
+      <!-- Panel Footer -->
+      <div class="file-panel-footer">
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-secondary btn-sm" style="flex:1;" onclick="document.getElementById('file-input').click()">
+            <i class="fas fa-plus"></i> Ajouter
+          </button>
+          <button class="btn btn-secondary btn-sm btn-icon" title="Analyser les données"
+            onclick="window.insightLens && window.insightLens.chat.processMessage('Analyse les données chargées et donne-moi un résumé complet avec statistiques clés.')">
+            <i class="fas fa-magic"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ─── RIGHT: CHAT PANEL ─── -->
+    <section id="chat-panel">
+
+      <!-- Chat Messages -->
+      <div id="chat-container">
+
+        <!-- Welcome Message -->
+        <div id="welcome-message">
+          <div class="welcome-icon">
+            <i class="fas fa-brain"></i>
+          </div>
+          <div class="welcome-title">InsightLens Enterprise</div>
+          <div class="welcome-subtitle">
+            Chargez vos fichiers de données CSV, Excel ou JSON, puis posez vos questions.
+            L'IA analyse vos données localement via Ollama — aucune donnée ne quitte votre poste.
+          </div>
+          <div class="welcome-features">
+            <div class="welcome-feature"><i class="fas fa-lock"></i><span>100% local &amp; confidentiel</span></div>
+            <div class="welcome-feature"><i class="fas fa-chart-bar"></i><span>Graphiques automatiques</span></div>
+            <div class="welcome-feature"><i class="fas fa-file-pdf"></i><span>Export PDF</span></div>
+            <div class="welcome-feature"><i class="fas fa-brain"></i><span>Ollama llama3.2:3b</span></div>
+          </div>
+          <div class="empty-chat-actions" style="margin-top:20px;">
+            <button class="quick-action-btn"
+              onclick="window.insightLens && window.insightLens.chat.processMessage('Bonjour ! Quelles données ai-je chargées et que peux-tu analyser ?')">
+              <i class="fas fa-question-circle"></i> Que peux-tu analyser ?
+            </button>
+            <button class="quick-action-btn" onclick="document.getElementById('file-input').click()">
+              <i class="fas fa-upload"></i> Charger mes données
+            </button>
+          </div>
+        </div>
+
+      </div><!-- /chat-container -->
+
+      <!-- Chat Input Area -->
+      <div id="chat-input-area">
+        <div class="chat-input-wrapper">
+          <textarea
+            id="chat-input"
+            placeholder="Posez une question sur vos données... (Entrée pour envoyer, Maj+Entrée pour nouvelle ligne)"
+            rows="1"
+          ></textarea>
+          <div class="chat-input-actions">
+            <button id="send-btn" title="Envoyer (Entrée)">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+            <button id="stop-btn" title="Arrêter la génération" style="display:none;">
+              <i class="fas fa-stop"></i>
+            </button>
+          </div>
+        </div>
+        <div class="chat-actions-row">
+          <div class="chat-actions-left">
+            <button class="btn btn-ghost btn-sm"
+              onclick="window.insightLens && window.insightLens.chat.processMessage('Donne-moi un résumé statistique complet de toutes les données chargées.')">
+              <i class="fas fa-table"></i> Résumé stats
+            </button>
+            <button class="btn btn-ghost btn-sm"
+              onclick="window.insightLens && window.insightLens.chat.processMessage('Quelles sont les tendances et anomalies principales dans mes données ?')">
+              <i class="fas fa-chart-line"></i> Tendances
+            </button>
+            <button class="btn btn-ghost btn-sm"
+              onclick="window.insightLens && window.insightLens.chat.processMessage('Génère les graphiques les plus pertinents pour visualiser mes données.')">
+              <i class="fas fa-chart-bar"></i> Graphiques
+            </button>
+            <!-- Amélioration #5 : Dashboard synthétique -->
+            <button class="btn btn-ghost btn-sm" id="dashboard-btn"
+              title="Générer un dashboard complet automatiquement">
+              <i class="fas fa-th-large"></i> Dashboard
+            </button>
+            <!-- Amélioration #8 : Forecasting -->
+            <button class="btn btn-ghost btn-sm"
+              onclick="window.insightLens && window.insightLens.chat.processMessage('Génère des prévisions pour les 3 prochains mois')">
+              <i class="fas fa-chart-line"></i> Prévisions
+            </button>
+          </div>
+          <span class="chat-hint">Maj+Entrée pour nouvelle ligne</span>
+        </div>
+      </div>
+
+    </section>
+  </div><!-- /main-panel -->
+
+</div><!-- /app -->
+
+<!-- ─── SETTINGS PANEL ─── -->
+<aside id="settings-panel">
+  <div class="settings-header">
+    <div class="settings-title">
+      <i class="fas fa-sliders-h"></i>
+      Paramètres Ollama
+    </div>
+    <button class="btn btn-ghost btn-icon btn-sm" id="close-settings-btn">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+  <div class="settings-body">
+
+    <!-- Connexion -->
+    <div class="settings-section">
+      <div class="settings-section-title">Connexion Ollama</div>
+
+      <div class="settings-field">
+        <label class="settings-label" for="ollama-url-input">URL du serveur</label>
+        <input type="text" id="ollama-url-input" class="settings-input"
+          placeholder="http://localhost:11434" value="http://localhost:11434">
+        <span style="font-size:0.7rem;color:var(--text-muted);">
+          Pour un serveur intranet, entrez l'IP du poste hébergeant Ollama
+        </span>
+      </div>
+
+      <div class="settings-field">
+        <label class="settings-label" for="ollama-model-input">Modèle personnalisé</label>
+        <input type="text" id="ollama-model-input" class="settings-input" placeholder="llama3.2:3b">
+      </div>
+
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-secondary btn-sm" id="refresh-models-btn" style="flex:1;">
+          <i class="fas fa-sync"></i> Rafraîchir les modèles
+        </button>
+      </div>
+    </div>
+
+    <!-- Génération -->
+    <div class="settings-section">
+      <div class="settings-section-title">Génération</div>
+
+      <div class="settings-field">
+        <div class="settings-range-label">
+          <label class="settings-label" for="temperature-slider">Température</label>
+          <span class="settings-range-value" id="temperature-value">0.3</span>
+        </div>
+        <input type="range" id="temperature-slider" class="settings-range"
+          min="0" max="1" step="0.05" value="0.3">
+        <span style="font-size:0.68rem;color:var(--text-muted);display:flex;justify-content:space-between;">
+          <span>Précis (0)</span>
+          <span>Créatif (1)</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Modèles disponibles -->
+    <div class="settings-section">
+      <div class="settings-section-title">Modèles installés</div>
+      <div style="font-size:0.75rem;color:var(--text-muted);">
+        Cliquez sur "Rafraîchir les modèles" pour voir les modèles disponibles sur votre serveur Ollama.
+      </div>
+    </div>
+
+    <!-- À propos -->
+    <div class="settings-section">
+      <div class="settings-section-title">À propos</div>
+      <div style="background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--border-radius);padding:12px;font-size:0.78rem;color:var(--text-muted);line-height:1.6;">
+        <strong style="color:var(--text-secondary);">InsightLens Enterprise v2.0</strong><br>
+        Ollama Edition — Analyse de données locale<br><br>
+        Toutes les données restent sur votre poste.<br>
+        Aucune connexion externe n'est effectuée.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="settings-footer">
+    <button class="btn btn-primary" id="apply-settings-btn" style="flex:1;">
+      <i class="fas fa-check"></i> Appliquer
+    </button>
+    <button class="btn btn-secondary" id="close-settings-btn-2">
+      Annuler
+    </button>
+  </div>
+</aside>
+
+<!-- ─── App Scripts — Correct dependency order, NO type="module" ─── -->
+<!-- 1. Constants (no dependencies) -->
+<script src="assets/js/config/constants.js"></script>
+<!-- 2. Ollama config (no dependencies) -->
+<script src="assets/js/config/ollamaConfig.js"></script>
+<!-- 3. Chart defaults (depends on CHART_PALETTE from constants) -->
+<script src="assets/js/config/chartDefaults.js"></script>
+<!-- 4. StorageManager (depends on STORAGE_KEYS) -->
+<script src="assets/js/modules/storageManager.js"></script>
+<!-- 5. FileManager (depends on SUPPORTED_FORMATS, MAX_FILE_SIZE_BYTES) -->
+<script src="assets/js/modules/fileManager.js"></script>
+<!-- 6. DataEngine (no imports) -->
+<script src="assets/js/modules/dataEngine.js"></script>
+<!-- 7. OllamaEngine (depends on OLLAMA_CONFIG, OLLAMA_STATUS) -->
+<script src="assets/js/modules/ollamaEngine.js"></script>
+<!-- 8. ChartEngine (depends on CHART_PALETTE, CHART_TYPES) -->
+<script src="assets/js/modules/chartEngine.js"></script>
+<!-- 9. PDFExporter (depends on jsPDF CDN) -->
+<script src="assets/js/modules/pdfExporter.js"></script>
+<!-- 10. UIController (depends on OLLAMA_STATUS) -->
+<script src="assets/js/modules/uiController.js"></script>
+<!-- 11. ChatEngine (depends on all above) -->
+<script src="assets/js/modules/chatEngine.js"></script>
+<!-- 12. MemoryManager v3.0 (depends on localStorage) -->
+<script src="assets/js/modules/memoryManager.js"></script>
+<!-- 13. PPTXExporter v3.0 (depends on PptxGenJS CDN) -->
+<script src="assets/js/modules/pptxExporter.js"></script>
+<!-- 14. App entry point (depends on everything) -->
+<script src="assets/js/app.js"></script>
+
+</body>
+</html>

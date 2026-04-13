@@ -1,0 +1,6 @@
+[
+  {"nom": "Benjelloun", "salaire": 17000, "adresse": {"ville": "Casablanca", "pays": "Maroc"}},
+  {"nom": "Amrani",     "salaire": 12000, "adresse": {"ville": "Rabat",      "pays": "Maroc"}},
+  {"nom": "Tazi",       "salaire": 9500,  "adresse": {"ville": "Fès",        "pays": "Maroc"}},
+  {"nom": "Cherkaoui",  "salaire": 14500, "adresse": {"ville": "Marrakech",  "pays": "Maroc"}}
+]

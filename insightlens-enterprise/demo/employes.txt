@@ -1,0 +1,12 @@
+=============================================
+| Nom        | Prénom  | Salaire (MAD) | Département  |
+=============================================
+| Benjelloun | Karim   | 17000         | Finance      |
+| Amrani     | Fatima  | 12000         | Informatique |
+| Tazi       | Mehdi   | 9500          | RH           |
+| Cherkaoui  | Leila   | 14500         | Marketing    |
+| Benali     | Youssef | 11000         | Finance      |
+| Ouali      | Sara    | 8500          | RH           |
+| Idrissi    | Omar    | 13000         | Informatique |
+| Hamdani    | Nadia   | 15000         | Marketing    |
+=============================================

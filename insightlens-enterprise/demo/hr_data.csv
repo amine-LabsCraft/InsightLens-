@@ -1,0 +1,151 @@
+Employe_ID,Prenom,Nom,Departement,Poste,Date_Embauche,Salaire_Brut,Age,Anciennete_Ans,Genre,Ville,Statut,Score_Performance,Formation_Jours,Heures_Supp,Taux_Absenteisme
+EMP001,Thomas,Dubois,Informatique,Développeur Senior,2019-03-15,58000,34,5,H,Paris,Actif,4.2,12,45,2.1
+EMP002,Marie,Dupont,Finance,Analyste Financier,2020-06-01,48000,29,4,F,Lyon,Actif,3.8,8,22,1.5
+EMP003,Pierre,Martin,Ventes,Commercial Senior,2017-09-10,52000,41,7,H,Paris,Actif,4.5,15,38,3.2
+EMP004,Sophie,Bernard,RH,Chargée RH,2021-02-14,42000,27,3,F,Bordeaux,Actif,4.0,10,15,0.8
+EMP005,Antoine,Leroy,Informatique,DevOps Engineer,2018-11-20,62000,36,6,H,Paris,Actif,4.3,18,52,1.2
+EMP006,Clara,Petit,Marketing,Responsable Marketing,2016-04-05,65000,38,8,F,Paris,Actif,4.7,20,28,2.5
+EMP007,Nicolas,Robert,Ventes,Directeur Commercial,2014-07-22,95000,47,10,H,Paris,Actif,4.8,25,35,4.1
+EMP008,Isabelle,Richard,Finance,DAF,2015-01-08,88000,50,9,F,Lyon,Actif,4.6,22,18,1.8
+EMP009,François,Moreau,Informatique,Architecte SI,2016-08-30,72000,42,8,H,Paris,Actif,4.4,16,40,2.3
+EMP010,Julie,Simon,Commercial,Account Manager,2022-03-01,44000,26,2,F,Nantes,Actif,3.5,6,20,2.0
+EMP011,Luc,Laurent,Informatique,Développeur Full Stack,2020-09-15,55000,30,4,H,Paris,Actif,4.1,10,48,1.9
+EMP012,Emma,Michel,RH,DRH,2013-05-10,92000,45,11,F,Paris,Actif,4.9,30,12,0.5
+EMP013,Julien,Garcia,Ventes,Commercial Junior,2023-01-10,36000,24,1,H,Toulouse,Actif,3.2,4,28,3.5
+EMP014,Laura,Thomas,Marketing,Content Manager,2021-07-20,46000,31,3,F,Paris,Actif,3.9,12,22,1.4
+EMP015,David,Roux,Informatique,CTO,2012-03-01,115000,48,12,H,Paris,Actif,4.9,35,15,0.3
+EMP016,Nathalie,Blanc,Finance,Contrôleur Gestion,2019-10-14,51000,35,5,F,Lyon,Actif,4.0,9,25,2.8
+EMP017,Maxime,Guerin,Ventes,Commercial Senior,2018-05-07,54000,39,6,H,Bordeaux,Actif,4.3,14,42,2.1
+EMP018,Alice,Muller,Informatique,Data Scientist,2021-04-12,68000,28,3,F,Paris,Actif,4.5,20,30,1.1
+EMP019,Paul,Adam,Opérations,Responsable Ops,2017-02-28,59000,43,7,H,Nantes,Actif,4.2,12,35,2.6
+EMP020,Charlotte,Roger,Marketing,SEO Manager,2022-08-01,43000,27,2,F,Paris,Actif,3.7,8,18,1.7
+EMP021,Vincent,Dumont,Informatique,Développeur Backend,2020-01-06,57000,32,4,H,Paris,Actif,4.0,11,50,2.4
+EMP022,Sarah,Morin,Ventes,Inside Sales,2023-03-15,34000,23,1,F,Lyon,Actif,3.4,3,32,4.2
+EMP023,Baptiste,Girard,Finance,Trésorier,2016-11-18,61000,40,8,H,Paris,Actif,4.4,14,20,1.3
+EMP024,Camille,Boyer,RH,Talent Acquisition,2022-05-09,41000,26,2,F,Paris,Actif,3.8,7,15,0.9
+EMP025,Romain,Faure,Informatique,Cloud Architect,2019-07-22,75000,37,5,H,Paris,Actif,4.6,22,38,1.5
+EMP026,Élodie,Legrand,Marketing,Brand Manager,2018-09-03,56000,36,6,F,Paris,Actif,4.1,15,25,2.0
+EMP027,Alexis,Perrin,Ventes,Key Account Manager,2016-12-01,67000,41,8,H,Paris,Actif,4.5,18,30,2.8
+EMP028,Marine,Dupuis,Finance,Comptable Senior,2020-02-17,44000,33,4,F,Bordeaux,Actif,3.9,8,22,1.6
+EMP029,Théo,Rousseau,Informatique,Développeur Frontend,2021-10-25,52000,26,3,H,Paris,Actif,3.8,9,42,2.2
+EMP030,Lucie,Renard,Opérations,Chef de Projet,2017-06-14,60000,38,7,F,Paris,Actif,4.3,16,28,1.8
+EMP031,Hugo,Vincent,Ventes,Commercial,2022-11-01,38000,25,2,H,Toulouse,Actif,3.6,5,35,3.8
+EMP032,Anaïs,Clement,Marketing,Digital Manager,2019-04-08,58000,33,5,F,Paris,Actif,4.2,14,20,1.2
+EMP033,Mathieu,Gilles,Informatique,Security Engineer,2018-03-19,70000,38,6,H,Paris,Actif,4.4,20,35,1.4
+EMP034,Justine,Barbier,RH,HR Business Partner,2020-08-31,46000,30,4,F,Lyon,Actif,4.0,10,18,1.0
+EMP035,Florian,Arnaud,Finance,Analyste Senior,2017-01-23,53000,39,7,H,Paris,Actif,4.1,12,25,2.3
+EMP036,Margaux,Leclerc,Ventes,Sales Manager,2015-09-07,78000,44,9,F,Paris,Actif,4.7,24,20,1.5
+EMP037,Sébastien,Poulain,Informatique,Développeur Senior,2016-06-20,60000,41,8,H,Paris,Actif,4.2,13,45,2.1
+EMP038,Léa,Marchand,Marketing,Product Marketing,2021-12-06,49000,29,3,F,Paris,Actif,3.9,11,22,1.7
+EMP039,Aurélien,Chevalier,Opérations,Analyste Process,2019-02-11,47000,34,5,H,Bordeaux,Actif,3.8,9,30,2.5
+EMP040,Chloé,Jacquet,Informatique,UX Designer,2022-01-17,50000,27,2,F,Paris,Actif,4.0,10,20,1.3
+EMP041,Damien,Fleury,Ventes,BDR,2023-06-01,32000,22,1,H,Paris,Actif,3.0,2,40,5.2
+EMP042,Pauline,Schneider,Finance,Contrôleur,2018-07-09,49000,36,6,F,Strasbourg,Actif,4.0,10,22,1.9
+EMP043,Adrien,Weber,Informatique,ML Engineer,2021-05-03,72000,31,3,H,Paris,Actif,4.5,18,35,1.1
+EMP044,Élise,Picard,RH,Assistante RH,2023-09-04,31000,23,1,F,Paris,Actif,3.3,3,12,0.7
+EMP045,Gauthier,Masson,Ventes,Account Executive,2017-10-16,61000,40,7,H,Paris,Actif,4.4,16,28,2.4
+EMP046,Romane,Henry,Marketing,Social Media,2022-04-25,38000,25,2,F,Paris,Actif,3.6,6,18,1.5
+EMP047,Kevin,Colin,Informatique,SRE,2019-08-05,65000,35,5,H,Paris,Actif,4.3,17,40,1.8
+EMP048,Mélanie,Garnier,Finance,FP&A Analyst,2020-11-09,50000,30,4,F,Paris,Actif,4.1,10,22,1.6
+EMP049,Nicolas,Fontaine,Opérations,Supply Chain Mgr,2016-03-28,63000,42,8,H,Lyon,Actif,4.2,14,30,2.0
+EMP050,Audrey,Bonnet,Ventes,Sales Director,2013-11-12,105000,50,11,F,Paris,Actif,4.8,28,15,0.8
+EMP051,Thibault,Dumas,Informatique,Développeur Full Stack,2022-07-11,53000,28,2,H,Paris,Actif,3.9,8,44,2.5
+EMP052,Océane,Giraud,Marketing,PPC Manager,2021-03-08,44000,28,3,F,Paris,Actif,3.8,9,20,1.4
+EMP053,Rémi,Lemoine,Finance,Audit Interne,2018-02-19,55000,37,6,H,Paris,Actif,4.1,12,18,2.1
+EMP054,Noemie,Carpentier,Ventes,Chargée Compte,2022-10-03,36000,24,2,F,Bordeaux,Actif,3.5,5,30,3.2
+EMP055,Clément,Brun,Informatique,DevOps Senior,2017-04-24,67000,40,7,H,Paris,Actif,4.4,18,42,1.6
+EMP056,Virginie,Bertrand,RH,HRBP Senior,2015-08-10,65000,43,9,F,Paris,Actif,4.6,22,15,0.9
+EMP057,Morgan,Perrot,Ventes,Inside Sales,2023-02-20,33000,22,1,H,Lyon,Actif,3.1,2,36,4.8
+EMP058,Stéphanie,Collet,Finance,DAF Adjoint,2014-06-16,78000,48,10,F,Paris,Actif,4.5,20,18,1.2
+EMP059,Tristan,Charrier,Informatique,Développeur Mobile,2020-12-07,58000,29,4,H,Nantes,Actif,4.0,10,38,2.0
+EMP060,Anaïs,Royer,Marketing,Campaign Manager,2019-05-27,52000,33,5,F,Paris,Actif,4.2,13,22,1.6
+EMP061,Édouard,Vasseur,Opérations,Lean Manager,2016-10-04,64000,45,8,H,Paris,Actif,4.3,16,28,1.9
+EMP062,Juliette,Gros,Ventes,Commercial,2023-07-17,35000,23,1,F,Toulouse,Actif,3.3,3,32,4.5
+EMP063,Xavier,Roussel,Informatique,Network Engineer,2018-01-15,63000,39,6,H,Paris,Actif,4.1,14,35,2.2
+EMP064,Laure,Poirier,Finance,Comptable,2021-09-13,40000,27,3,F,Lyon,Actif,3.7,7,20,1.8
+EMP065,Loïc,Lelièvre,Ventes,Senior AE,2015-11-30,72000,45,9,H,Paris,Actif,4.6,21,25,2.6
+EMP066,Sandrine,Aubert,RH,Learning & Dev,2019-01-07,50000,36,5,F,Paris,Actif,4.2,12,15,1.1
+EMP067,Yann,Prevost,Informatique,Data Engineer,2020-06-22,65000,31,4,H,Paris,Actif,4.3,15,40,1.7
+EMP068,Manon,Gosselin,Marketing,Events Manager,2022-02-14,41000,26,2,F,Paris,Actif,3.7,7,18,1.3
+EMP069,Alexis,Hubert,Finance,Business Controller,2017-08-21,58000,38,7,H,Bordeaux,Actif,4.2,13,22,2.0
+EMP070,Inès,Guichard,Ventes,Sales Ops,2021-11-08,43000,27,3,F,Paris,Actif,3.9,9,25,1.5
+EMP071,Sylvain,Bourgeois,Informatique,Solution Architect,2015-04-13,80000,46,9,H,Paris,Actif,4.7,24,30,1.3
+EMP072,Céline,Gaudin,Marketing,Directrice Marketing,2012-09-24,98000,49,12,F,Paris,Actif,4.9,30,12,0.6
+EMP073,Bastien,Chevallier,Ventes,Channel Manager,2018-12-10,59000,37,6,H,Lyon,Actif,4.1,14,28,2.3
+EMP074,Fanny,Briand,Finance,Reporting Analyst,2020-04-27,46000,29,4,F,Paris,Actif,3.9,8,22,1.7
+EMP075,Guillaume,Bureau,Informatique,VP Engineering,2011-07-18,125000,50,13,H,Paris,Actif,5.0,40,10,0.2
+EMP076,Agnès,Lepage,RH,Recruiter Senior,2019-11-04,44000,33,5,F,Paris,Actif,4.0,10,15,0.8
+EMP077,Cédric,Thierry,Ventes,National Sales Mgr,2014-03-17,89000,46,10,H,Paris,Actif,4.7,26,20,1.4
+EMP078,Delphine,Moulin,Opérations,Project Director,2013-10-29,85000,48,11,F,Paris,Actif,4.8,30,18,1.0
+EMP079,Jérémy,Perrier,Informatique,QA Engineer,2021-08-16,50000,28,3,H,Paris,Actif,3.8,9,35,2.3
+EMP080,Patricia,Baudry,Finance,CFO,2010-02-01,140000,54,14,F,Paris,Actif,5.0,35,8,0.1
+EMP081,Timothée,Claude,Ventes,Pre-Sales Eng,2020-07-13,57000,30,4,H,Paris,Actif,4.2,13,30,1.9
+EMP082,Isabelle,Jacobs,Marketing,Growth Manager,2021-06-28,55000,32,3,F,Paris,Actif,4.3,14,22,1.5
+EMP083,Arthur,Pasquier,Informatique,Développeur Senior,2018-04-02,61000,38,6,H,Paris,Actif,4.2,12,45,2.0
+EMP084,Caroline,Brunet,RH,Comp & Ben Manager,2017-07-31,62000,40,7,F,Paris,Actif,4.4,16,18,0.9
+EMP085,Matthieu,Hardy,Finance,Treasury Manager,2016-09-19,64000,41,8,H,Paris,Actif,4.3,14,20,1.5
+EMP086,Émilie,Germain,Ventes,Sales Engineer,2019-12-02,60000,34,5,F,Paris,Actif,4.3,15,25,1.8
+EMP087,Antoine,Philippe,Informatique,Développeur Data,2022-09-05,55000,27,2,H,Paris,Actif,3.9,8,40,2.1
+EMP088,Hélène,Michaud,Marketing,Brand Strategist,2020-03-23,51000,31,4,F,Paris,Actif,4.0,11,20,1.6
+EMP089,Olivier,Denis,Opérations,COO,2011-11-14,135000,52,13,H,Paris,Actif,4.9,38,12,0.4
+EMP090,Éva,Leblanc,Ventes,Sales Rep,2023-04-10,33000,22,1,F,Paris,Actif,3.2,2,38,5.0
+EMP091,Grégory,Dupré,Informatique,BI Developer,2019-09-16,60000,36,5,H,Paris,Actif,4.1,13,38,1.9
+EMP092,Lucie,Meyer,Finance,M&A Analyst,2020-10-05,63000,30,4,F,Paris,Actif,4.4,16,22,1.2
+EMP093,Quentin,Mercier,Ventes,SMB Sales,2022-06-20,37000,24,2,H,Bordeaux,Actif,3.5,5,32,3.7
+EMP094,Aurélie,Rousseau,RH,HR Manager,2016-02-08,58000,39,8,F,Paris,Actif,4.3,16,15,0.7
+EMP095,Kévin,Schmitt,Informatique,Platform Engineer,2020-05-11,68000,33,4,H,Strasbourg,Actif,4.4,17,38,1.6
+EMP096,Camille,Duval,Marketing,Acquisition Manager,2021-01-19,47000,28,3,F,Paris,Actif,3.9,10,20,1.4
+EMP097,Bertrand,Conte,Finance,Group Controller,2015-06-29,72000,43,9,H,Paris,Actif,4.5,20,18,1.1
+EMP098,Pauline,Lacroix,Ventes,Enterprise AE,2017-11-27,70000,42,7,F,Paris,Actif,4.5,19,25,2.2
+EMP099,Fabrice,Levy,Informatique,CISO,2014-08-11,105000,49,10,H,Paris,Actif,4.8,28,22,0.8
+EMP100,Mathilde,Ollivier,Marketing,CMO,2011-04-04,120000,51,13,F,Paris,Actif,4.9,36,10,0.3
+EMP101,Loïc,Girard,Ventes,Commercial,2023-08-14,34000,23,1,H,Lyon,Actif,3.1,2,35,4.9
+EMP102,Agnès,Renaud,Finance,Comptable,2022-03-07,38000,26,2,F,Bordeaux,Actif,3.6,5,18,2.0
+EMP103,Simon,Leloup,Informatique,Backend Développeur,2021-07-26,54000,29,3,H,Paris,Actif,4.0,10,42,2.2
+EMP104,Julie,Phan,Marketing,UX Researcher,2020-09-28,48000,30,4,F,Paris,Actif,4.0,11,20,1.3
+EMP105,Raphaël,Guyon,Opérations,Consultant Process,2019-03-04,54000,35,5,H,Paris,Actif,4.1,12,28,1.9
+EMP106,Anne-Sophie,Pons,RH,Talent Manager,2018-06-25,55000,37,6,F,Paris,Actif,4.3,15,12,0.6
+EMP107,Thomas,Bouvet,Informatique,Tech Lead,2017-12-04,74000,41,7,H,Paris,Actif,4.5,20,40,1.7
+EMP108,Nora,Lambert,Finance,Financial Analyst,2021-02-22,47000,28,3,F,Paris,Actif,3.9,8,22,1.8
+EMP109,Éric,Verdier,Ventes,VP Sales,2013-04-15,110000,51,11,H,Paris,Actif,4.8,30,15,0.9
+EMP110,Carole,Leclercq,Marketing,PR Manager,2020-11-30,50000,34,4,F,Paris,Actif,4.0,11,20,1.5
+EMP111,Nicolas,Auger,Informatique,Développeur,2022-12-12,50000,25,2,H,Paris,Actif,3.7,7,44,2.8
+EMP112,Isabelle,Barré,Finance,Trésorerie,2019-07-01,52000,36,5,F,Paris,Actif,4.1,11,20,1.7
+EMP113,Maxime,Tessier,Ventes,Account Manager,2018-08-27,55000,38,6,H,Lyon,Actif,4.2,14,28,2.1
+EMP114,Véronique,Allard,RH,DG RH,2010-09-13,130000,53,14,F,Paris,Actif,5.0,40,8,0.2
+EMP115,Florent,Descamps,Informatique,Développeur Mobile,2021-04-07,57000,30,3,H,Paris,Actif,4.1,11,40,1.9
+EMP116,Laetitia,Pire,Marketing,Media Buyer,2022-07-04,40000,26,2,F,Paris,Actif,3.7,6,18,1.6
+EMP117,Charles,Bonhomme,Finance,Budget Analyst,2020-01-13,49000,31,4,H,Paris,Actif,3.9,9,22,2.0
+EMP118,Sophie,Valet,Ventes,Enterprise Sales,2016-05-02,68000,42,8,F,Paris,Actif,4.4,18,25,2.3
+EMP119,Damien,Sorel,Informatique,Développeur Senior,2018-10-08,62000,40,6,H,Paris,Actif,4.2,13,45,2.0
+EMP120,Nadège,Pichon,Opérations,Quality Manager,2017-03-20,56000,39,7,F,Paris,Actif,4.2,14,25,1.6
+EMP121,Erwan,Grall,Informatique,Développeur,2022-11-21,51000,27,2,H,Nantes,Actif,3.8,7,40,2.4
+EMP122,Aurore,Billard,Marketing,Community Manager,2023-01-30,35000,23,1,F,Paris,Actif,3.4,3,18,1.8
+EMP123,Laurent,Prost,Finance,Risk Analyst,2019-06-17,57000,37,5,H,Paris,Actif,4.2,12,20,1.5
+EMP124,Frédérique,Simonin,Ventes,SDR Manager,2020-08-10,50000,31,4,F,Paris,Actif,4.0,11,30,2.0
+EMP125,Benjamin,Gauthier,Informatique,Architecte Cloud,2017-09-25,78000,40,7,H,Paris,Actif,4.6,22,35,1.4
+EMP126,Pauline,Lemenager,RH,Payroll Manager,2018-04-16,53000,38,6,F,Paris,Actif,4.1,12,15,0.8
+EMP127,Edouard,Charles,Finance,CDG Senior,2015-12-07,67000,44,9,H,Paris,Actif,4.4,18,18,1.3
+EMP128,Sandrine,Bost,Marketing,Creative Director,2016-07-18,75000,43,8,F,Paris,Actif,4.6,22,20,1.2
+EMP129,Renaud,Besson,Ventes,Channel Sales,2019-11-12,62000,38,5,H,Paris,Actif,4.3,15,28,2.1
+EMP130,Estelle,Remy,Informatique,Scrum Master,2021-06-01,58000,30,3,F,Paris,Actif,4.2,14,32,1.8
+EMP131,Cyrille,Paris,Opérations,Directeur Ops,2014-02-24,90000,49,10,H,Paris,Actif,4.7,28,15,0.8
+EMP132,Hortense,Deschamps,Finance,Reporting,2022-06-13,42000,27,2,F,Paris,Actif,3.7,6,20,1.9
+EMP133,Anatole,Durand,Informatique,DevSecOps,2019-05-06,70000,35,5,H,Paris,Actif,4.4,18,38,1.6
+EMP134,Corinne,Millet,RH,Responsable Formation,2016-08-22,57000,41,8,F,Lyon,Actif,4.3,16,12,0.7
+EMP135,Edwige,Guillet,Ventes,Sales Enablement,2020-04-06,54000,33,4,F,Paris,Actif,4.0,12,22,1.7
+EMP136,Gilles,Morvan,Finance,Analyste M&A,2018-01-29,66000,39,6,H,Paris,Actif,4.3,15,18,1.4
+EMP137,Perrine,Bouchard,Informatique,Frontend Dev Senior,2019-10-21,60000,36,5,F,Paris,Actif,4.2,13,40,1.9
+EMP138,Patrice,Coste,Ventes,Directeur Région,2013-06-03,96000,50,11,H,Bordeaux,Actif,4.7,27,20,1.6
+EMP139,Angèle,Ferrand,Marketing,Analyste Data Mktg,2021-11-15,50000,29,3,F,Paris,Actif,4.1,12,20,1.3
+EMP140,Bernard,Fortin,Informatique,Développeur API,2020-07-27,56000,33,4,H,Paris,Actif,4.0,10,42,2.2
+EMP141,Sabine,Maillot,Finance,Group Reporting,2017-05-15,62000,40,7,F,Paris,Actif,4.3,14,18,1.5
+EMP142,Lionel,Schmitt,Ventes,Director EMEA Sales,2012-10-08,115000,51,12,H,Paris,Actif,4.9,32,15,0.7
+EMP143,Patricia,Marcoux,RH,VP People,2011-03-21,125000,52,13,F,Paris,Actif,5.0,38,8,0.3
+EMP144,Frédéric,Bonin,Informatique,CEO,2009-06-01,180000,56,15,H,Paris,Actif,5.0,45,5,0.1
+EMP145,Stéphane,Brunier,Opérations,IT Manager,2015-07-06,71000,44,9,H,Paris,Actif,4.5,20,28,1.4
+EMP146,Colette,Renault,Finance,Auditeur,2021-01-11,48000,29,3,F,Paris,Actif,3.8,8,20,1.6
+EMP147,Mickaël,Jacquot,Informatique,Développeur Junior,2023-05-08,42000,23,1,H,Paris,Actif,3.4,4,45,3.1
+EMP148,Florence,Thibault,Marketing,Directrice Communication,2014-04-28,88000,48,10,F,Paris,Actif,4.8,28,12,0.6
+EMP149,Yoann,Herve,Ventes,Business Developer,2020-02-03,51000,30,4,H,Paris,Actif,4.0,11,30,2.0
+EMP150,Anne,Camus,Finance,Présidente du Directoire,2008-01-15,220000,59,16,F,Paris,Actif,5.0,50,3,0.0

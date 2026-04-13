@@ -1,0 +1,10 @@
+[
+  {"nom": "Benjelloun", "prenom": "Karim",   "salaire": 17000, "departement": "Finance"},
+  {"nom": "Amrani",     "prenom": "Fatima",  "salaire": 12000, "departement": "Informatique"},
+  {"nom": "Tazi",       "prenom": "Mehdi",   "salaire": 9500,  "departement": "RH"},
+  {"nom": "Cherkaoui",  "prenom": "Leila",   "salaire": 14500, "departement": "Marketing"},
+  {"nom": "Benali",     "prenom": "Youssef", "salaire": 11000, "departement": "Finance"},
+  {"nom": "Ouali",      "prenom": "Sara",    "salaire": 8500,  "departement": "RH"},
+  {"nom": "Idrissi",    "prenom": "Omar",    "salaire": 13000, "departement": "Informatique"},
+  {"nom": "Hamdani",    "prenom": "Nadia",   "salaire": 15000, "departement": "Marketing"}
+]
